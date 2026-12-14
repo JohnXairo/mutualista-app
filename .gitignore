@@ -1,0 +1,12 @@
+.gitignore
+*.class
+target/
+.mvn/
+!.mvn/wrapper/
+node_modules/
+dist/
+.angular/
+*.env
+.env.local
+*.log
+.DS_Store

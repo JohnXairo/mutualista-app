@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: mutualista-postgres
+    environment:
+      POSTGRES_DB: mutualista
+      POSTGRES_USER: mutualista
+      POSTGRES_PASSWORD: mutualista123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mutualista"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mutualista-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/mutualista
+      DB_USERNAME: mutualista
+      DB_PASSWORD: mutualista123
+      JWT_SECRET: mutualista-local-dev-secret-key-32chars!
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mutualista-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:8080"
+
+volumes:
+  postgres_data:

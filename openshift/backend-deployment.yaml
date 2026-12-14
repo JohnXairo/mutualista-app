@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mutualista-backend
+  namespace: mutualista
+  labels:
+    app: mutualista-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mutualista-backend
+  template:
+    metadata:
+      labels:
+        app: mutualista-backend
+    spec:
+      containers:
+        - name: mutualista-backend
+          image: image-registry.openshift-image-registry.svc:5000/mutualista/mutualista-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_URL
+              value: "jdbc:postgresql://mutualista-postgres:5432/mutualista"
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mutualista-db-secret
+                  key: POSTGRES_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mutualista-db-secret
+                  key: POSTGRES_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: mutualista-jwt-secret
+                  key: JWT_SECRET
+          readinessProbe:
+            httpGet:
+              path: /api/actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 15
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mutualista-backend
+  namespace: mutualista
+spec:
+  selector:
+    app: mutualista-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: mutualista-backend-route
+  namespace: mutualista
+spec:
+  to:
+    kind: Service
+    name: mutualista-backend
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
