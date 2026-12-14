@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: mutualista-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/mutualista}
+    username: ${DB_USERNAME:mutualista}
+    password: ${DB_PASSWORD:mutualista123}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /api
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  health:
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+app:
+  jwt:
+    secret: ${JWT_SECRET:mutualista-secret-key-must-be-at-least-32-chars-long!}
+    expiration: ${JWT_EXPIRATION:86400000}
+logging:
+  level:
+    com.mutualista: INFO
