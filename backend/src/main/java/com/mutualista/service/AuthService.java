@@ -12,6 +12,7 @@ import com.mutualista.exception.BusinessException;
 import com.mutualista.repository.*;
 import com.mutualista.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -24,7 +25,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 
 @Service
-@RequiredArgsConstructor
 public class AuthService implements UserDetailsService {
 
     private final UsuarioRepository usuarioRepository;
@@ -35,6 +35,24 @@ public class AuthService implements UserDetailsService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final AuthenticationManager authenticationManager;
+
+    public AuthService(UsuarioRepository usuarioRepository,
+                       SocioRepository socioRepository,
+                       PolizaRepository polizaRepository,
+                       SiniestroRepository siniestroRepository,
+                       PagoRepository pagoRepository,
+                       PasswordEncoder passwordEncoder,
+                       JwtUtil jwtUtil,
+                       @Lazy AuthenticationManager authenticationManager) {
+        this.usuarioRepository = usuarioRepository;
+        this.socioRepository = socioRepository;
+        this.polizaRepository = polizaRepository;
+        this.siniestroRepository = siniestroRepository;
+        this.pagoRepository = pagoRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtUtil = jwtUtil;
+        this.authenticationManager = authenticationManager;
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
