@@ -31,7 +31,7 @@ import { AuthService } from '../../core/services/auth.service';
           </a>
           <a mat-list-item routerLink="/polizas" routerLinkActive="active-link">
             <mat-icon matListItemIcon>description</mat-icon>
-            <span matListItemTitle>Pólizas</span>
+            <span matListItemTitle>P&#243;lizas</span>
           </a>
           <a mat-list-item routerLink="/siniestros" routerLinkActive="active-link">
             <mat-icon matListItemIcon>report_problem</mat-icon>
@@ -45,10 +45,10 @@ import { AuthService } from '../../core/services/auth.service';
       </mat-sidenav>
       <mat-sidenav-content>
         <mat-toolbar color="primary">
-          <span>Sistema de Gestión Mutualista</span>
+          <span>Sistema de Gesti&#243;n Mutualista</span>
           <span class="spacer"></span>
           <span class="user-info">{{ user?.username }} ({{ user?.rol }})</span>
-          <button mat-icon-button (click)="logout()" title="Cerrar sesión">
+          <button mat-icon-button (click)="logout()" title="Cerrar sesi&#243;n">
             <mat-icon>logout</mat-icon>
           </button>
         </mat-toolbar>
@@ -72,7 +72,7 @@ import { AuthService } from '../../core/services/auth.service';
   `]
 })
 export class MainLayoutComponent implements OnInit {
-  user = this.auth.getUser();
+  user: any;
   constructor(private auth: AuthService) {}
   ngOnInit() { this.user = this.auth.getUser(); }
   logout() { this.auth.logout(); }

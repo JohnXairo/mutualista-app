@@ -24,10 +24,10 @@ import { Socio, Poliza } from '../../../core/models/models';
         <mat-card>
           <mat-card-header><mat-card-title>Datos Personales</mat-card-title></mat-card-header>
           <mat-card-content>
-            <div class="field"><span>N° Socio:</span> <strong>{{ socio.numeroSocio }}</strong></div>
+            <div class="field"><span>N&#176; Socio:</span> <strong>{{ socio.numeroSocio }}</strong></div>
             <div class="field"><span>Documento:</span> {{ socio.tipoDocumento }}: {{ socio.numeroDocumento }}</div>
             <div class="field"><span>Email:</span> {{ socio.email }}</div>
-            <div class="field"><span>Teléfono:</span> {{ socio.telefono }}</div>
+            <div class="field"><span>Tel&#233;fono:</span> {{ socio.telefono }}</div>
             <div class="field"><span>Ciudad:</span> {{ socio.ciudad }}</div>
             <div class="field"><span>Estado:</span>
               <mat-chip [class]="'chip-' + socio.estado">{{ socio.estado }}</mat-chip>
@@ -36,16 +36,16 @@ import { Socio, Poliza } from '../../../core/models/models';
         </mat-card>
         <mat-card>
           <mat-card-header>
-            <mat-card-title>Pólizas</mat-card-title>
+            <mat-card-title>P&#243;lizas</mat-card-title>
             <span class="spacer"></span>
-            <button mat-mini-fab color="primary" routerLink="/polizas/nueva" title="Nueva póliza">
+            <button mat-mini-fab color="primary" routerLink="/polizas/nueva" title="Nueva p&#243;liza">
               <mat-icon>add</mat-icon>
             </button>
           </mat-card-header>
           <mat-card-content>
             <table mat-table [dataSource]="polizas" class="full-width" *ngIf="polizas.length">
               <ng-container matColumnDef="numeroPoliza">
-                <th mat-header-cell *matHeaderCellDef>N° Póliza</th>
+                <th mat-header-cell *matHeaderCellDef>N&#176; P&#243;liza</th>
                 <td mat-cell *matCellDef="let p">{{ p.numeroPoliza }}</td>
               </ng-container>
               <ng-container matColumnDef="tipo">
@@ -54,7 +54,7 @@ import { Socio, Poliza } from '../../../core/models/models';
               </ng-container>
               <ng-container matColumnDef="prima">
                 <th mat-header-cell *matHeaderCellDef>Prima</th>
-                <td mat-cell *matCellDef="let p">${{ p.primaMensual | number:'1.2-2' }}</td>
+                <td mat-cell *matCellDef="let p">&#36;{{ p.primaMensual | number:'1.2-2' }}</td>
               </ng-container>
               <ng-container matColumnDef="estado">
                 <th mat-header-cell *matHeaderCellDef>Estado</th>
@@ -65,7 +65,7 @@ import { Socio, Poliza } from '../../../core/models/models';
               <tr mat-header-row *matHeaderRowDef="polizaCols"></tr>
               <tr mat-row *matRowDef="let row; columns: polizaCols;"></tr>
             </table>
-            <p *ngIf="!polizas.length" class="empty">Sin pólizas registradas</p>
+            <p *ngIf="!polizas.length" class="empty">Sin p&#243;lizas registradas</p>
           </mat-card-content>
         </mat-card>
       </div>

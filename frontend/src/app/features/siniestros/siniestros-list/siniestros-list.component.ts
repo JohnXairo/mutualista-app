@@ -25,11 +25,11 @@ import { Siniestro } from '../../../core/models/models';
       <mat-card>
         <mat-card-content>
           <table mat-table [dataSource]="dataSource" class="full-width">
-            <ng-container matColumnDef="numeroSiniestro"><th mat-header-cell *matHeaderCellDef>N° Siniestro</th><td mat-cell *matCellDef="let s">{{ s.numeroSiniestro }}</td></ng-container>
+            <ng-container matColumnDef="numeroSiniestro"><th mat-header-cell *matHeaderCellDef>N&#176; Siniestro</th><td mat-cell *matCellDef="let s">{{ s.numeroSiniestro }}</td></ng-container>
             <ng-container matColumnDef="socio"><th mat-header-cell *matHeaderCellDef>Socio</th><td mat-cell *matCellDef="let s">{{ s.nombreSocio }}</td></ng-container>
             <ng-container matColumnDef="tipo"><th mat-header-cell *matHeaderCellDef>Tipo</th><td mat-cell *matCellDef="let s">{{ s.tipoSiniestro }}</td></ng-container>
             <ng-container matColumnDef="fecha"><th mat-header-cell *matHeaderCellDef>Fecha</th><td mat-cell *matCellDef="let s">{{ s.fechaOcurrencia }}</td></ng-container>
-            <ng-container matColumnDef="monto"><th mat-header-cell *matHeaderCellDef>Monto Reclamado</th><td mat-cell *matCellDef="let s">${{ s.montoReclamado | number:'1.2-2' }}</td></ng-container>
+            <ng-container matColumnDef="monto"><th mat-header-cell *matHeaderCellDef>Monto Reclamado</th><td mat-cell *matCellDef="let s">&#36;{{ s.montoReclamado | number:'1.2-2' }}</td></ng-container>
             <ng-container matColumnDef="estado"><th mat-header-cell *matHeaderCellDef>Estado</th><td mat-cell *matCellDef="let s"><mat-chip [class]="'chip-' + s.estado">{{ s.estado }}</mat-chip></td></ng-container>
             <tr mat-header-row *matHeaderRowDef="cols"></tr>
             <tr mat-row *matRowDef="let row; columns: cols;"></tr>

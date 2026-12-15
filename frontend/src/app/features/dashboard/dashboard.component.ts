@@ -24,7 +24,7 @@ import { Dashboard } from '../../core/models/models';
         <mat-card class="stat-card">
           <mat-icon color="primary">description</mat-icon>
           <div class="stat-number">{{ data.totalPolizas }}</div>
-          <div class="stat-label">Total Pólizas</div>
+          <div class="stat-label">Total P&#243;lizas</div>
           <div class="stat-sub">{{ data.polizasVigentes }} vigentes</div>
         </mat-card>
         <mat-card class="stat-card">
@@ -35,15 +35,15 @@ import { Dashboard } from '../../core/models/models';
         </mat-card>
         <mat-card class="stat-card">
           <mat-icon style="color:#4caf50">payments</mat-icon>
-          <div class="stat-number">${{ data.montoRecaudado | number:'1.2-2' }}</div>
+          <div class="stat-number">&#36;{{ data.montoRecaudado | number:'1.2-2' }}</div>
           <div class="stat-label">Recaudado</div>
           <div class="stat-sub">{{ data.totalPagos }} pagos</div>
         </mat-card>
       </div>
       <div class="quick-actions">
-        <h3>Acciones Rápidas</h3>
+        <h3>Acciones R&#225;pidas</h3>
         <button mat-raised-button color="primary" routerLink="/socios/nuevo"><mat-icon>person_add</mat-icon> Nuevo Socio</button>
-        <button mat-raised-button color="accent" routerLink="/polizas/nueva"><mat-icon>add</mat-icon> Nueva Póliza</button>
+        <button mat-raised-button color="accent" routerLink="/polizas/nueva"><mat-icon>add</mat-icon> Nueva P&#243;liza</button>
         <button mat-raised-button routerLink="/siniestros/nuevo"><mat-icon>report</mat-icon> Registrar Siniestro</button>
         <button mat-raised-button routerLink="/pagos/nuevo"><mat-icon>payment</mat-icon> Registrar Pago</button>
       </div>
